@@ -65,6 +65,11 @@ function Home() {
             Everything your business needs to grow online.
           </h2>
 
+          <p className="page-intro">
+            New: this portfolio is now tested with Vitest and Cypress, and every change is
+            deployed automatically with GitHub Actions, Vercel and Render.
+          </p>
+
           <ul className="home-service-list">
             {services.map((service) => (
               <li key={service.id}>
