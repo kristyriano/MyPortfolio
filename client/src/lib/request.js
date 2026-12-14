@@ -10,6 +10,8 @@ export async function request(path, { method = 'GET', body, token } = {}) {
     method,
     headers,
     credentials: 'include',
+    // Always ask the server for fresh data (no "304 Not Modified" from the browser cache)
+    cache: 'no-store',
     body: body ? JSON.stringify(body) : undefined,
   })
 

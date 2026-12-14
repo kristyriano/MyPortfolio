@@ -1,11 +1,11 @@
 // Projects shown on the Projects page: client websites first, then software projects.
 // The first two images are screenshots of the client websites; the rest are concept images.
-import reposeWellnessImage from '../assets/project-repose.jpg'
-import msolutionsImage from '../assets/project-msolutions.jpg'
-import inventraImage from '../assets/project-inventra.jpg'
-import salesSystemImage from '../assets/project-sales-system.jpg'
-import deliveryAppImage from '../assets/project-delivery-app.jpg'
-import cancerDetectionImage from '../assets/project-cancer-detection.jpg'
+import reposeWellnessImage from '../assets/project-repose.webp'
+import msolutionsImage from '../assets/project-msolutions.webp'
+import inventraImage from '../assets/project-inventra.webp'
+import salesSystemImage from '../assets/project-sales-system.webp'
+import deliveryAppImage from '../assets/project-delivery-app.webp'
+import cancerDetectionImage from '../assets/project-cancer-detection.webp'
 
 const projects = [
   {

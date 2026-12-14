@@ -8,6 +8,13 @@ import theme from './theme.js'
 import { AuthProvider } from './auth/AuthContext.jsx'
 import './index.css'
 
+// Assignment 4 (performance): the free Render server sleeps when nobody uses it. While the
+// visitor reads the Home page, this small request wakes it up in the background, so the
+// Projects and Education pages answer faster later.
+const warmUpBackend = () => fetch('/api/qualifications').catch(() => {})
+if ('requestIdleCallback' in window) requestIdleCallback(warmUpBackend)
+else setTimeout(warmUpBackend, 2000)
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     {/* BrowserRouter enables navigation between pages without reloading the site */}

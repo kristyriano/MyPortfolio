@@ -58,7 +58,17 @@ function Projects() {
           const image = findProjectImage(project.title)
           return (
             <article className={image ? 'project' : 'project project-no-image'} key={project._id}>
-              {image && <img className="project-image" src={image} alt={`Image of the project ${project.title}`} />}
+              {image && (
+                <img
+                  className="project-image"
+                  src={image}
+                  alt={`Image of the project ${project.title}`}
+                  width="960"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              )}
               <div className="project-body">
                 <h2>{project.title}</h2>
                 {project.completion && (

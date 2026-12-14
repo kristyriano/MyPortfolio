@@ -1,0 +1,48 @@
+# Assignment 4 – CI/CD
+# CI (Continuous Integration): on every push and every Pull Request, GitHub checks the code
+# (lint), runs the unit tests and builds the React app. A Pull Request should only be merged
+# when this check is green.
+# CD (Continuous Deployment): when a change is merged into main, Vercel (frontend) and
+# Render (backend) deploy the new version automatically from GitHub.
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Lint, unit tests and build (React)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    env:
+      # The Cypress app is not needed for the unit tests, so CI does not download it
+      CYPRESS_INSTALL_BINARY: 0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  backend:
+    name: Install and check (Express API)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # Checks that every server file has valid syntax
+      - run: find server.js config server -name '*.js' -print -exec node --check {} \;

@@ -1,7 +1,7 @@
 {
   "name": "myportfolio",
   "version": "1.0.0",
-  "description": "COMP229 Assignment 3 - Full stack portfolio: React frontend, Express REST APIs, MongoDB, JWT authentication and user roles",
+  "description": "COMP229 Assignment 4 - Full stack portfolio: React frontend, Express REST APIs, MongoDB Atlas, JWT authentication, user roles, tests and CI/CD",
   "type": "module",
   "main": "server.js",
   "author": "Kristy Riano",

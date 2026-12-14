@@ -11,4 +11,26 @@ export default defineConfig({
       '/auth': 'http://localhost:3000',
     },
   },
+  // Assignment 4 (performance): React and React Router go in their own file. They change less
+  // often than my code, so the browser keeps them in cache between deployments.
+  // Material UI is not grouped: each lazy page downloads only the components it uses.
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
+          ],
+        },
+      },
+    },
+  },
+  // Unit tests (Vitest + React Testing Library): npm test
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/test/setup.js',
+    include: ['src/**/*.test.{js,jsx}'],
+    css: false,
+  },
 })

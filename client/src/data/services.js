@@ -1,7 +1,7 @@
 // Services offered, each one with its own image.
-import webAndAppImage from '../assets/service-web-apps.jpg'
-import marketingImage from '../assets/service-marketing.jpg'
-import aiSalesImage from '../assets/service-ai-sales.jpg'
+import webAndAppImage from '../assets/service-web-apps.webp'
+import marketingImage from '../assets/service-marketing.webp'
+import aiSalesImage from '../assets/service-ai-sales.webp'
 
 const services = [
   {

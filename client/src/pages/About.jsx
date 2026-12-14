@@ -1,5 +1,5 @@
 // About Me page: name, photo, short biography and link to the resume PDF
-import profilePhoto from '../assets/profile.jpg'
+import profilePhoto from '../assets/profile.webp'
 
 function About() {
   return (
@@ -7,7 +7,14 @@ function About() {
       <h1 className="page-title">About me</h1>
 
       <div className="about-grid">
-        <img className="about-photo" src={profilePhoto} alt="Portrait of Kristy Riano" />
+        <img
+          className="about-photo"
+          src={profilePhoto}
+          alt="Portrait of Kristy Riano"
+          width="720"
+          height="900"
+          decoding="async"
+        />
 
         <div className="about-text">
           <h2>Kristy Riano</h2>

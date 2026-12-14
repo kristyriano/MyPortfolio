@@ -1,20 +1,29 @@
 // App: defines the shared layout (navbar and footer) and the route of each page
 // Assignment 3: Sign In / Sign Up pages and protected pages for signed-in users and the admin
+// Assignment 4 (performance): every page except Home is lazy loaded with React.lazy,
+// so the browser downloads the code of a page only when the visitor opens it.
+import { lazy, Suspense } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
+import PageLoader from './components/PageLoader.jsx'
 import PrivateRoute from './auth/PrivateRoute.jsx'
 import Home from './pages/Home.jsx'
-import About from './pages/About.jsx'
-import Projects from './pages/Projects.jsx'
-import Education from './pages/Education.jsx'
-import Services from './pages/Services.jsx'
-import Contact from './pages/Contact.jsx'
-import Signin from './pages/Signin.jsx'
-import Signup from './pages/Signup.jsx'
-import Contacts from './pages/Contacts.jsx'
-import Users from './pages/Users.jsx'
-import { ContactEditor, ProjectEditor, QualificationEditor } from './pages/editors.jsx'
+
+const About = lazy(() => import('./pages/About.jsx'))
+const Projects = lazy(() => import('./pages/Projects.jsx'))
+const Education = lazy(() => import('./pages/Education.jsx'))
+const Services = lazy(() => import('./pages/Services.jsx'))
+const Contact = lazy(() => import('./pages/Contact.jsx'))
+const Signin = lazy(() => import('./pages/Signin.jsx'))
+const Signup = lazy(() => import('./pages/Signup.jsx'))
+const Contacts = lazy(() => import('./pages/Contacts.jsx'))
+const Users = lazy(() => import('./pages/Users.jsx'))
+const ContactEditor = lazy(() => import('./pages/editors.jsx').then((m) => ({ default: m.ContactEditor })))
+const ProjectEditor = lazy(() => import('./pages/editors.jsx').then((m) => ({ default: m.ProjectEditor })))
+const QualificationEditor = lazy(() =>
+  import('./pages/editors.jsx').then((m) => ({ default: m.QualificationEditor })),
+)
 
 function App() {
   return (
@@ -22,6 +31,8 @@ function App() {
       <Navbar />
 
       <main className="site-main">
+        {/* Suspense shows a small loader while the code of a lazy page is downloading */}
+        <Suspense fallback={<PageLoader />}>
         {/* Each Route connects a URL path with the page component it shows */}
         <Routes>
           {/* Public pages */}
@@ -48,6 +59,7 @@ function App() {
           {/* Any unknown URL falls back to the Home page */}
           <Route path="*" element={<Home />} />
         </Routes>
+        </Suspense>
       </main>
 
       <Footer />

@@ -1,4 +1,4 @@
-# MyPortfolio – COMP229 Assignment 3
+# MyPortfolio – COMP229 Assignment 4
 
 **Kristy Riano – 301557855**
 Centennial College – COMP229 Web Application Development
@@ -73,3 +73,46 @@ admin route it answers 403.
 - **Users** page (admin): accounts and roles.
 - State management: `useState`, a custom `useRecords` hook, React Hook Form state and an `AuthContext`
   for the signed-in user (saved in sessionStorage).
+
+## Assignment 4 – Testing, performance and CI/CD
+
+**Live app:** https://myportfolio-kristy.vercel.app (frontend on Vercel, backend on Render, database on MongoDB Atlas)
+
+### Unit tests (Vitest + React Testing Library)
+
+```
+cd client
+npm test
+```
+
+20 tests in 6 files: Contact form validation, Sign Up page, Navbar by role, PrivateRoute,
+Projects page (API mocked) and the date helpers.
+
+### End-to-end tests (Cypress)
+
+With the app running (`cd client` then `npm run dev`), in a second terminal:
+
+```
+cd client
+npm run cy:open   # watch the tests in the Cypress window
+npm run cy:run    # run them and record a video in client/cypress/videos
+```
+
+The spec `client/cypress/e2e/portfolio.cy.js` tests the visitor (all pages, Contact form),
+the user role (sign up, sign in, read only) and the admin role (create, update and delete a
+project). It removes the data it creates.
+
+### Performance optimization
+
+- Every page except Home is lazy loaded (`React.lazy` + `Suspense`): the first JavaScript file
+  went from 579 KB to 23 KB of my code + 258 KB of React (cached between deployments).
+- The navbar uses plain CSS instead of Material UI, so Home does not load Material UI.
+- Images converted to WebP and resized: 1.2 MB → 428 KB, with `loading="lazy"`, `width` and `height`.
+- No layout shift (CLS 0): the footer starts below the screen while the API answers.
+- Long cache for built files on Vercel (`client/vercel.json`) and gzip on the API (`compression`).
+- The free Render server is woken up in the background from the Home page.
+
+### CI/CD
+
+`.github/workflows/ci.yml` runs lint, the unit tests and the build on every push and Pull Request.
+After a merge into `main`, Vercel and Render deploy the new version automatically.

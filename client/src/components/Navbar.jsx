@@ -1,7 +1,7 @@
 // Navbar: logo, the links to every page, and the account area (Sign In / Sign Up or Sign Out)
+// Assignment 4 (performance): plain CSS buttons instead of Material UI here, so the
+// first page load does not need to download the Material UI components.
 import { Link, NavLink, useNavigate } from 'react-router-dom'
-import Button from '@mui/material/Button'
-import Chip from '@mui/material/Chip'
 import Logo from './Logo.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
 
@@ -24,9 +24,11 @@ function Navbar() {
   if (isSignedIn) links.push({ path: '/contacts', label: 'Contacts' })
   if (isAdmin) links.push({ path: '/users', label: 'Users' })
 
+  // Goes to Home first, so a protected page does not send the visitor to Sign In
+  // (and the next person who signs in does not land on the previous protected page)
   const handleSignout = async () => {
-    await logout()
     navigate('/')
+    await logout()
   }
 
   return (
@@ -53,19 +55,19 @@ function Navbar() {
           {isSignedIn ? (
             <>
               <span className="navbar-user">Hi, {user.name}</span>
-              <Chip size="small" label={user.role} color={isAdmin ? 'secondary' : 'default'} />
-              <Button size="small" variant="outlined" onClick={handleSignout}>
+              <span className={isAdmin ? 'role-badge role-badge-admin' : 'role-badge'}>{user.role}</span>
+              <button type="button" className="account-button account-button-outline" onClick={handleSignout}>
                 Sign Out
-              </Button>
+              </button>
             </>
           ) : (
             <>
-              <Button size="small" component={Link} to="/signin">
+              <Link to="/signin" className="account-button account-button-text">
                 Sign In
-              </Button>
-              <Button size="small" variant="contained" component={Link} to="/signup">
+              </Link>
+              <Link to="/signup" className="account-button account-button-filled">
                 Sign Up
-              </Button>
+              </Link>
             </>
           )}
         </div>

@@ -14,7 +14,15 @@ function Services() {
       <ul className="service-list">
         {services.map((service) => (
           <li className="service" key={service.id}>
-            <img className="service-image" src={service.image} alt={service.imageDescription} />
+            <img
+              className="service-image"
+              src={service.image}
+              alt={service.imageDescription}
+              width="715"
+              height="472"
+              loading="lazy"
+              decoding="async"
+            />
             <h2>{service.name}</h2>
             <p>{service.description}</p>
           </li>
